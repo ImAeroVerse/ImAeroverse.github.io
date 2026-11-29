@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "t": {
+  "rot.3": "a video editor.",
+  "scene.eyebrow": "",
+  "scene.text": "Built from nothing. Felt like everything. A whole world, shaped by hand.",
+  "projects.title": "Recent projects.",
+  "projects.eyebrow": "",
+  "film.title": "Supraluminique",
+  "film.eyebrow": "Blender short film",
+  "film.lead": "A space voyage at the speed of light goes wrong...",
+  "film.cap2": "2026 · Blender short film",
+  "film.cap1": "",
+  "about.text": "I’m passionate about space and plan to study to become an aerospace engineer.\nI mainly create 3D short films, often with a space theme."
+ },
+ "img": {},
+ "projects": [
+  {
+   "id": "p1",
+   "title": "Project 1",
+   "text": "A short description of the project and what I did on it.",
+   "img": "images/projet-1.jpg",
+   "link": ""
+  },
+  {
+   "id": "p2",
+   "title": "Project 2",
+   "text": "A short description of the project and what I did on it.",
+   "img": "images/projet-2.jpg",
+   "link": ""
+  },
+  {
+   "id": "p3",
+   "title": "Project 3",
+   "text": "A short description of the project and what I did on it.",
+   "img": "images/projet-3.jpg",
+   "link": ""
+  }
+ ],
+ "gallery": [
+  {
+   "id": "g1",
+   "title": "First image",
+   "img": "images/galerie-1.jpg"
+  },
+  {
+   "id": "g2",
+   "title": "Second image",
+   "img": "images/galerie-2.jpg"
+  },
+  {
+   "id": "g3",
+   "title": "Third image",
+   "img": "images/galerie-3.jpg"
+  },
+  {
+   "id": "g4",
+   "title": "Fourth image",
+   "img": "images/galerie-4.jpg"
+  }
+ ],
+ "socials": [
+  {
+   "label": "GitHub",
+   "url": "https://github.com/ImAeroVerse"
+  },
+  {
+   "label": "Youtube",
+   "url": "https://www.youtube.com/@ImAeroverse"
+  },
+  {
+   "label": "Discord",
+   "url": "https://discord.gg/hKtsxxHhpU"
+  }
+ ],
+ "email": "leandre.roussel@icloud.com",
+ "video": "",
+ "show": {
+  "terre": true,
+  "projets": true,
+  "film": true,
+  "galerie": true,
+  "apropos": true
+ },
+ "theme": {
+  "a": "#5a47b0",
+  "c1": "#2a2670",
+  "c2": "#5a47b0",
+  "c3": "#a67cb8",
+  "c4": "#e0a98f"
+ }
+}

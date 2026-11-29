@@ -3,70 +3,297 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ImAeroverse - Portfolio</title>
+  <title>ImAeroverse – Portfolio</title>
+  <meta name="description" content="Portfolio de ImAeroverse : projets, compétences et contact.">
+
+  <!--
+    ============================================================
+    COMMENT REMPLACER LES IMAGES
+    ------------------------------------------------------------
+    Toutes les images sont dans un dossier "images" à la racine
+    du dépôt. Pour changer une image, envoie ton fichier dans ce
+    dossier avec EXACTEMENT le même nom :
+
+      images/hero.jpg      -> grande image en haut de page
+      images/projet-1.jpg  -> projet 1
+      images/projet-2.jpg  -> projet 2
+      images/projet-3.jpg  -> projet 3
+      images/projet-4.jpg  -> projet 4
+      images/portrait.jpg  -> ta photo (section "À propos")
+
+    Tant qu'une image n'existe pas, un joli dégradé avec le nom
+    du fichier attendu s'affiche à la place.
+    (Tu peux aussi changer le nom directement dans le code plus bas,
+    cherche "src=".)
+    ============================================================
+  -->
+
   <style>
-    :root { --bg:#0f1115; --fg:#e8eaf0; --muted:#8a90a0; --accent:#5ad1ff; --card:#171a21; }
+    :root {
+      --bg: #fbeedd;
+      --ink: #272221;
+      --muted: #7a6f68;
+      --soft: #f2e3d1;
+      --pink: #f4a9b3;
+      --radius-xl: 40px;
+      --radius-lg: 28px;
+      --radius-md: 18px;
+    }
+
     * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--fg); line-height:1.6; }
-    header, section, footer { max-width: 960px; margin: 0 auto; padding: 2rem 1.5rem; }
-    header { padding-top: 4rem; }
-    h1 { font-size: 2.6rem; margin: 0 0 .5rem; }
-    h2 { color: var(--accent); font-size: 1.4rem; margin-top: 0; }
-    .tagline { color: var(--muted); font-size: 1.1rem; margin: 0; }
-    nav a { color: var(--fg); text-decoration: none; margin-right: 1.2rem; }
-    nav a:hover { color: var(--accent); }
-    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .card { background: var(--card); border-radius: 12px; padding: 1.25rem; }
-    .card h3 { margin: 0 0 .4rem; }
-    .card p { margin: 0; color: var(--muted); }
-    a.btn { display:inline-block; margin-top:1rem; padding:.6rem 1.1rem; border-radius:8px; background:var(--accent); color:#06121a; text-decoration:none; font-weight:600; }
-    footer { color: var(--muted); font-size: .9rem; text-align: center; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Barre de navigation ---------- */
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 28px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: linear-gradient(160deg, #6b5d57, #1c1817);
+      box-shadow: inset 0 0 0 2px #fff8, 0 0 0 2px var(--ink);
+    }
+    .nav-links { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 1.05rem; }
+    .nav-links a { padding: 10px 16px; border-radius: 14px; transition: background .2s; }
+    .nav-links a:hover { background: var(--soft); }
+    .nav-links .pill { background: var(--soft); }
+
+    /* ---------- Hero ---------- */
+    .hero { text-align: center; padding: 72px 0 48px; }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.8rem, 8.5vw, 6.2rem);
+      line-height: 1.02;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+    }
+    .mark {
+      background: linear-gradient(transparent 62%, var(--pink) 62%, var(--pink) 94%, transparent 94%);
+      padding: 0 .12em;
+    }
+    .lead { margin: 28px auto 0; max-width: 540px; font-size: 1.2rem; color: var(--muted); }
+
+    .buttons { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 40px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 20px 30px; border-radius: 20px;
+      font-weight: 700; font-size: 1.2rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.dark { background: var(--ink); color: #fff; box-shadow: 0 18px 30px -14px rgba(39,34,33,.55); }
+    .btn.light { background: var(--soft); }
+
+    /* ---------- Images (remplaçables) ---------- */
+    .media {
+      position: relative; overflow: hidden;
+      background: linear-gradient(140deg, #4b45c6 0%, #3a2a9a 45%, #2b1c6b 100%);
+      display: grid; place-items: center;
+      color: #ffffffaa; font-weight: 600; font-size: 1rem; text-align: center; padding: 16px;
+    }
+    .media::before { content: attr(data-file); }
+    .media img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .g2 { background: linear-gradient(140deg, #f08a7e, #c2457a); }
+    .g3 { background: linear-gradient(140deg, #4cb8a5, #1f6f8b); }
+    .g4 { background: linear-gradient(140deg, #f2b84b, #e0733a); }
+    .g5 { background: linear-gradient(140deg, #8a8f99, #3d4048); }
+
+    .hero-img { aspect-ratio: 16 / 9; border-radius: var(--radius-xl) var(--radius-xl) 0 0; margin-top: 40px; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 96px 0 0; }
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      letter-spacing: -0.04em; line-height: 1.05; font-weight: 800;
+    }
+    .section-lead { margin: 0 0 40px; color: var(--muted); font-size: 1.15rem; max-width: 560px; }
+
+    .projects { display: grid; gap: 24px; grid-template-columns: repeat(2, 1fr); }
+    .project { background: var(--soft); border-radius: var(--radius-lg); padding: 14px 14px 26px; transition: transform .25s; }
+    .project:hover { transform: translateY(-4px); }
+    .project .media { aspect-ratio: 4 / 3; border-radius: 18px; }
+    .project h3 { margin: 22px 12px 4px; font-size: 1.5rem; letter-spacing: -0.02em; }
+    .project p { margin: 0 12px; color: var(--muted); }
+    .tag {
+      display: inline-block; margin: 14px 12px 0; padding: 4px 12px;
+      border-radius: 99px; background: var(--bg); font-size: .85rem; font-weight: 600;
+    }
+
+    .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
+    .about .media { aspect-ratio: 4 / 5; border-radius: var(--radius-lg); }
+    .about p { color: var(--muted); font-size: 1.15rem; }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .skills span { background: var(--soft); padding: 10px 18px; border-radius: 14px; font-weight: 600; }
+
+    .cta {
+      text-align: center; background: var(--ink); color: #fff;
+      border-radius: var(--radius-xl); padding: 80px 24px;
+    }
+    .cta h2 { color: #fff; }
+    .cta p { color: #ffffffa0; font-size: 1.15rem; margin: 0 0 32px; }
+    .cta .btn { background: #fff; color: var(--ink); }
+
+    footer { text-align: center; color: var(--muted); padding: 48px 0; font-size: .95rem; }
+
+    /* ---------- Animation d'apparition ---------- */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 760px) {
+      .nav-links a:not(.pill) { display: none; }
+      .projects, .about { grid-template-columns: 1fr; }
+      .about { gap: 32px; }
+      .hero { padding-top: 48px; }
+      .btn { padding: 16px 24px; font-size: 1.05rem; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <nav>
-      <a href="#projets">Projets</a>
-      <a href="#competences">Compétences</a>
-      <a href="#contact">Contact</a>
+
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#">
+        <span class="logo"></span>
+        ImAeroverse
+      </a>
+      <div class="nav-links">
+        <a href="#projets">Projets</a>
+        <a href="#apropos">À propos</a>
+        <a class="pill" href="#contact">Contact</a>
+      </div>
     </nav>
-    <h1>ImAeroverse</h1>
-    <p class="tagline">Portfolio : développement, design et projets créatifs.</p>
-  </header>
 
-  <section id="projets">
-    <h2>Projets</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Projet 1</h3>
-        <p>Description courte du projet, le contexte et le résultat obtenu.</p>
+    <header class="hero">
+      <h1>
+        Je crée des projets.<br>
+        Simples pour le <span class="mark">web</span>.
+      </h1>
+      <p class="lead">Bienvenue sur mon portfolio. Voici une sélection de ce que j'aime construire.</p>
+      <div class="buttons">
+        <a class="btn dark" href="#projets">Voir mes projets</a>
+        <a class="btn light" href="#contact">Me contacter</a>
       </div>
-      <div class="card">
-        <h3>Projet 2</h3>
-        <p>Description courte du projet, les technologies utilisées.</p>
+
+      <!-- IMAGE PRINCIPALE : remplace images/hero.jpg -->
+      <div class="media hero-img" data-file="images/hero.jpg">
+        <img src="images/hero.jpg" alt="Aperçu de mon travail" onerror="this.remove()">
       </div>
-      <div class="card">
-        <h3>Projet 3</h3>
-        <p>Description courte du projet, ce qui le rend intéressant.</p>
+    </header>
+  </div>
+
+  <main class="wrap">
+
+    <section id="projets">
+      <h2 class="reveal">Mes projets.</h2>
+      <p class="section-lead reveal">Quelques réalisations récentes. Remplace les images et les textes par les tiens.</p>
+
+      <div class="projects">
+        <!-- PROJET 1 : remplace images/projet-1.jpg -->
+        <article class="project reveal">
+          <div class="media g2" data-file="images/projet-1.jpg">
+            <img src="images/projet-1.jpg" alt="Projet 1" onerror="this.remove()">
+          </div>
+          <h3>Projet 1</h3>
+          <p>Une courte description du projet et de ce que tu as fait dessus.</p>
+          <span class="tag">Design</span>
+        </article>
+
+        <!-- PROJET 2 : remplace images/projet-2.jpg -->
+        <article class="project reveal">
+          <div class="media g3" data-file="images/projet-2.jpg">
+            <img src="images/projet-2.jpg" alt="Projet 2" onerror="this.remove()">
+          </div>
+          <h3>Projet 2</h3>
+          <p>Une courte description du projet et de ce que tu as fait dessus.</p>
+          <span class="tag">Développement</span>
+        </article>
+
+        <!-- PROJET 3 : remplace images/projet-3.jpg -->
+        <article class="project reveal">
+          <div class="media g4" data-file="images/projet-3.jpg">
+            <img src="images/projet-3.jpg" alt="Projet 3" onerror="this.remove()">
+          </div>
+          <h3>Projet 3</h3>
+          <p>Une courte description du projet et de ce que tu as fait dessus.</p>
+          <span class="tag">Création</span>
+        </article>
+
+        <!-- PROJET 4 : remplace images/projet-4.jpg -->
+        <article class="project reveal">
+          <div class="media g5" data-file="images/projet-4.jpg">
+            <img src="images/projet-4.jpg" alt="Projet 4" onerror="this.remove()">
+          </div>
+          <h3>Projet 4</h3>
+          <p>Une courte description du projet et de ce que tu as fait dessus.</p>
+          <span class="tag">Autre</span>
+        </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="competences">
-    <h2>Compétences</h2>
-    <div class="grid">
-      <div class="card"><h3>Développement</h3><p>HTML, CSS, JavaScript, outils Git.</p></div>
-      <div class="card"><h3>Design</h3><p>Interfaces, identité visuelle, prototypage.</p></div>
-      <div class="card"><h3>Autres</h3><p>Compléter avec tes propres compétences.</p></div>
-    </div>
-  </section>
+    <section id="apropos">
+      <div class="about">
+        <!-- TA PHOTO : remplace images/portrait.jpg -->
+        <div class="media reveal" data-file="images/portrait.jpg">
+          <img src="images/portrait.jpg" alt="Portrait" onerror="this.remove()">
+        </div>
+        <div class="reveal">
+          <h2>À propos.</h2>
+          <p>Présente-toi ici en quelques phrases : qui tu es, ce que tu fais et ce qui te passionne. Reste simple et direct.</p>
+          <div class="skills">
+            <span>HTML &amp; CSS</span>
+            <span>JavaScript</span>
+            <span>Design</span>
+            <span>Git</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Une question, une idée de collaboration ? Écris-moi.</p>
-    <a class="btn" href="mailto:contact@example.com">Me contacter</a>
-  </section>
+    <section id="contact">
+      <div class="cta reveal">
+        <h2>Travaillons ensemble.</h2>
+        <p>Une idée, une question ? Écris-moi.</p>
+        <a class="btn" href="mailto:contact@example.com">Me contacter</a>
+      </div>
+    </section>
 
-  <footer>© 2026 ImAeroverse. Site de test GitHub Pages.</footer>
+  </main>
+
+  <footer>© 2026 ImAeroverse</footer>
+
+  <script>
+    // Apparition en douceur au défilement
+    const items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      items.forEach(el => io.observe(el));
+    } else {
+      items.forEach(el => el.classList.add('in'));
+    }
+  </script>
 </body>
 </html>

@@ -1,18 +1,6 @@
 {
  "v": 1,
- "t": {
-  "rot.3": "a video editor.",
-  "scene.eyebrow": "",
-  "scene.text": "Built from nothing. Felt like everything. A whole world, shaped by hand.",
-  "projects.title": "Recent projects.",
-  "projects.eyebrow": "",
-  "film.title": "Supraluminique",
-  "film.eyebrow": "Blender short film",
-  "film.lead": "A space voyage at the speed of light goes wrong...",
-  "film.cap2": "2026 · Blender short film",
-  "film.cap1": "",
-  "about.text": "I’m passionate about space and plan to study to become an aerospace engineer.\nI mainly create 3D short films, often with a space theme."
- },
+ "t": {},
  "img": {},
  "projects": [
   {
@@ -73,13 +61,29 @@
    "url": "https://discord.gg/hKtsxxHhpU"
   }
  ],
+ "custom": [
+  {
+   "id": "nxrzp",
+   "type": "image",
+   "icon": "",
+   "eyebrow": "Next project",
+   "title": "New Bang",
+   "text": "",
+   "menu": false,
+   "img": "",
+   "caption": ""
+  }
+ ],
+ "order": null,
+ "icons": {},
  "email": "leandre.roussel@icloud.com",
  "video": "https://www.youtube.com/watch?v=VSH5DHt4eSE",
+ "autoplay": true,
  "show": {
   "terre": true,
   "projets": true,
   "film": true,
-  "galerie": true,
+  "galerie": false,
   "apropos": true
  },
  "theme": {

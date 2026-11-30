@@ -1,9 +1,7 @@
 {
  "v": 1,
  "t": {},
- "img": {
-  "terre": "images/u-mx2x2crk8ky9s.jpg"
- },
+ "img": {},
  "projects": [
   {
    "id": "p1",
@@ -68,7 +66,7 @@
    "id": "nxrzp",
    "type": "image",
    "icon": "",
-   "eyebrow": "Next project",
+   "eyebrow": "My next project",
    "title": "New Bang",
    "text": "",
    "menu": false,

@@ -90,7 +90,7 @@
   "terre": true,
   "projets": true,
   "film": true,
-  "galerie": false,
+  "galerie": true,
   "apropos": true
  },
  "theme": {

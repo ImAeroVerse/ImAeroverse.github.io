@@ -88,7 +88,7 @@
  "autoplay": true,
  "show": {
   "terre": true,
-  "projets": true,
+  "projets": false,
   "film": true,
   "galerie": true,
   "apropos": true

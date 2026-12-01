@@ -1,7 +1,9 @@
 {
  "v": 1,
  "t": {},
- "img": {},
+ "img": {
+  "terre": "images/u-mx4pbphzedixy.jpg"
+ },
  "projects": [
   {
    "id": "p1",
@@ -70,7 +72,7 @@
    "title": "New Bang",
    "text": "",
    "menu": false,
-   "img": "",
+   "img": "images/u-mx4pdv1q6spwt.jpg",
    "caption": ""
   }
  ],

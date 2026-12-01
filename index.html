@@ -59,7 +59,9 @@
     .intro.fadewhite .intro-white { opacity: 1; }
     .intro.white { background: #fff; }
     .intro.white video { opacity: 0; transition: none; }
-    .intro.flying { background: rgba(255,255,255,0); transition: background 1s ease; pointer-events: none; }
+    .intro.flying { background: rgba(255,255,255,0); transition: background .9s ease; pointer-events: none; }
+    .intro.flying .intro-white { opacity: 0; transition: opacity .9s ease; }
+    .intro.skipping .intro-center, .intro.skipping .skip { opacity: 0; transition: opacity .4s ease; }
     @keyframes introFail { to { opacity: 0; visibility: hidden; } }
     .intro-center { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; }
     .intro-word { display: flex; font-size: clamp(2.4rem, 7.5vw, 4.2rem); font-weight: 700; letter-spacing: -.045em; color: var(--ink); }
@@ -466,7 +468,7 @@ I mainly create 3D short films, often with a space theme.</p>
     </section>
   </main>
 
-  <footer><div class="human"><span id="humanIco"></span><span data-k="footer.human">Made by a human</span></div><div><span id="cp">©</span> 2026 ImAeroverse · <a href="#top">Back to top ↑</a></div></footer>
+  <footer><div class="human"><span id="humanIco"></span><span data-k="footer.human">3D &amp; films, made by a human</span></div><div><span id="cp">©</span> 2026 ImAeroverse · <a href="#top">Back to top ↑</a></div></footer>
 
   <!-- Fenêtre du film -->
   <div class="modal" id="modal" aria-modal="true" role="dialog">
@@ -624,16 +626,16 @@ I mainly create 3D short films, often with a space theme.</p>
 
     function finishFast() {
       if (over) return; over = true;
-      document.body.classList.add('ready');
-      nav.classList.add('brand-in');
-      intro.classList.add('white', 'flying');
+      intro.classList.add('white', 'skipping');
+      requestAnimationFrame(() => intro.classList.add('flying'));
+      setTimeout(() => { document.body.classList.add('ready'); nav.classList.add('brand-in'); }, 250);
       document.documentElement.style.overflow = '';
-      setTimeout(() => intro.remove(), 1100);
+      setTimeout(() => intro.remove(), 1300);
     }
 
     function fly() {
       if (over) return; over = true;
-      document.body.classList.add('ready');
+      setTimeout(() => document.body.classList.add('ready'), 500);
       const il = $('.intro-logo'), iw = $('.intro-word'), nl = $('.nav .logo'), nw = $('.nav .brand-word');
       const move = (el, target, delay) => {
         const a = el.getBoundingClientRect(), b = target.getBoundingClientRect();
@@ -1136,7 +1138,9 @@ I mainly create 3D short films, often with a space theme.</p>
       built = true;
       sizeHs(); frame();
     }
-    loadContent().then(L => { mergeContent(L); boot(); });
+    const canon = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((a, x) => { a[x] = v[x]; return a; }, {}) : v);
+    let baseline = canon({});
+    loadContent().then(L => { baseline = canon(L || {}); mergeContent(L); boot(); });
 
     const KH = 5561445286227192;
     const hz = (str, seed = 0) => {
@@ -1179,8 +1183,32 @@ I mainly create 3D short films, often with a space theme.</p>
       i.addEventListener('keydown', e => { if (e.key === 'Escape') w.remove(); });
     }
 
-    function startTools(openNow) {
+    const getS = () => { let x = {}; try { x = JSON.parse(localStorage.getItem('z9') || '{}'); } catch (e) {} return Object.assign({ owner: 'ImAeroVerse', repo: 'ImAeroverse.github.io', branch: 'test-pages', token: '' }, x); };
+    const repoRaw = S => fetch('https://api.github.com/repos/' + encodeURIComponent(S.owner) + '/' + encodeURIComponent(S.repo) + '/contents/content.json?ref=' + encodeURIComponent(S.branch), { headers: { Authorization: 'Bearer ' + S.token, Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' });
+    function rehydrate(L) {
+      C = Object.assign(clone(DEF), { t: {}, img: {} }); mergeContent(L);
+      applyTheme();
+      $$('[data-k]').forEach(el => applyText(el.dataset.k, C.t[el.dataset.k] != null ? C.t[el.dataset.k] : defT[el.dataset.k]));
+      ['hero', 'terre', 'film'].forEach(k => { const m = $('[data-img="' + k + '"]'); if (m) setImgOn(m, C.img[k] || 'images/' + k + '.jpg'); });
+      $$('img[data-logo]').forEach(i => { i.src = urlFor(C.img.logo || 'logo.jpg'); });
+      renderProjects(true); renderGallery(); renderSocials(); renderCustom(true); applySections(); afterLists(true);
+    }
+    async function syncRepo() {
+      const S = getS(); if (!S.token) return;
+      try {
+        const r = await Promise.race([repoRaw(S), new Promise(res => setTimeout(() => res(null), 4000))]);
+        if (!r || !r.ok) return;
+        const L = JSON.parse(await r.text());
+        if (canon(L) !== baseline) { rehydrate(L); baseline = canon(L); }
+      } catch (e) {}
+    }
+    let toolsLoading = false;
+    async function startTools(openNow) {
       if (tools) { if (openNow) tools.open(); return; }
+      if (toolsLoading) return; toolsLoading = true;
+      await syncRepo();
+      toolsLoading = false;
+      if (tools) return;
       tools = buildTools(); if (openNow) tools.open();
     }
 
@@ -1319,7 +1347,7 @@ I mainly create 3D short films, often with a space theme.</p>
         ['Galerie', [['gallery.eyebrow', 'Petit titre'], ['gallery.title', 'Titre']]],
         ['À propos', [['about.eyebrow', 'Petit titre'], ['about.title', 'Titre'], ['about.text', 'Texte', 1]]],
         ['Contact', [['contact.title', 'Titre'], ['contact.text', 'Texte', 1]]],
-        ['Pied de page', [['footer.human', 'Texte « Made by a human »']]]
+        ['Pied de page', [['footer.human', 'Texte du pied de page (main humaine)']]]
       ];
       const textBox = () => det('Textes', ...TG.map(([g, items]) => h('div', {}, h('p', { class: 'zhint', style: 'font-weight:600;margin:6px 0 8px;color:#1d1d1f' }, g),
         items.map(([k, label, area]) => field(label, C.t[k] != null ? C.t[k] : defT[k], v => { C.t[k] = v; mark(); applyText(k, v); }, area)))));
@@ -1543,15 +1571,23 @@ I mainly create 3D short films, often with a space theme.</p>
       const pubBtn = h('button', { class: 'zb dk', type: 'button', style: 'width:100%;padding:12px', onclick: publish }, 'Publier sur le site');
       async function publish() {
         if (!S.token) { status('Colle d’abord ton jeton GitHub (section « Publication »).', 'err'); const d = body.querySelectorAll('details'); d[d.length - 1].open = true; d[d.length - 1].scrollIntoView({ behavior: 'smooth' }); return; }
-        pubBtn.disabled = true; status('Envoi en cours…');
+        pubBtn.disabled = true; status('Vérification…');
         try {
+          const chk = await repoRaw(S);
+          if (chk.ok) {
+            const cur = JSON.parse(await chk.text());
+            if (canon(cur) !== baseline) { status('Le site a été modifié ailleurs (ou publié à l’instant) depuis l’ouverture de l’éditeur. Pour ne rien écraser : clique sur « Quitter », rouvre l’éditeur (il reprend la dernière version), puis refais tes dernières modifications.', 'err'); pubBtn.disabled = false; return; }
+          } else if (chk.status !== 404) throw new Error(await errText(chk));
+          status('Envoi en cours…');
           const u = used(), list = Object.keys(pend).filter(p => u.has(p));
           for (let i = 0; i < list.length; i++) {
             status('Image ' + (i + 1) + ' / ' + list.length + '…');
             await putFile(list[i], await blobB64(pend[list[i]].blob), 'Add image ' + list[i].split('/').pop());
           }
           status('Contenu du site…');
-          await putFile('content.json', b64json(exportJSON()), 'Update site content');
+          const out = exportJSON();
+          await putFile('content.json', b64json(out), 'Update site content');
+          baseline = canon(JSON.parse(out));
           list.forEach(p => { delete pend[p]; });
           dirty = false;
           status('Publié ✓  Le site se met à jour dans environ 1 minute (recharge ensuite en forçant).', 'ok');

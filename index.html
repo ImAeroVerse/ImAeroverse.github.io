@@ -37,6 +37,7 @@
       /* Dégradé : nuit indigo -> améthyste -> or rose (symétrique pour boucler sans coupure) */
       --grad: linear-gradient(90deg, #2a2670, #5a47b0, #a67cb8, #e0a98f, #a67cb8, #5a47b0, #2a2670);
       --ease: cubic-bezier(.22, .8, .24, 1);
+      --blur: blur(14px);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 70px; overflow-x: clip; -webkit-text-size-adjust: 100%; }
@@ -91,8 +92,6 @@
     .logo { width: 30px; height: 30px; box-shadow: 0 0 0 1px var(--line); }
     .brand-word { display: flex; }
     .brand-word .ch { display: inline-block; }
-    .brand:hover .ch { animation: wave .7s var(--ease) calc(var(--i) * 35ms); }
-    @keyframes wave { 40% { transform: translateY(-5px); } }
     .nav-links { display: flex; align-items: center; gap: 2px; font-size: .88rem; font-weight: 500; }
     .nav-links a.l { padding: 8px 14px; color: #424245; border-radius: 99px; transition: color .25s, background .25s; }
     .nav-links a.l:hover { color: var(--ink); background: #0000000a; }
@@ -107,7 +106,7 @@
     .ready .nav-links > :nth-child(3) { animation-delay: .69s; }
     .ready .nav-links > :nth-child(4) { animation-delay: .76s; }
     .ready .nav-links > :nth-child(5) { animation-delay: .83s; }
-    @keyframes navIn { from { opacity: 0; transform: translateY(-10px); } }
+    @keyframes navIn { from { opacity: 0; filter: blur(8px); transform: translateY(-6px); } }
 
     /* ============ Hero ============ */
     .hero { position: relative; min-height: 84vh; min-height: 84svh; display: grid; place-items: center; text-align: center; overflow: hidden; padding: 120px 0 40px; }
@@ -119,21 +118,20 @@
     @keyframes drift { to { transform: translate(50px, 30px) scale(1.12); } }
     .hero-in { position: relative; z-index: 2; padding: 0 24px; will-change: transform, opacity; }
     .hero-title { margin: 0; font-size: clamp(3rem, 9.4vw, 7.4rem); line-height: 1.02; font-weight: 700; letter-spacing: -.05em; }
-    .line { display: block; overflow: hidden; padding: .04em 0 .14em; }
-    .line-in { display: inline-block; transition: transform 1.3s var(--ease); }
-    .js .line-in { transform: translateY(115%); animation: lineFail 0s 15s forwards; }
-    .ready .line-in { transform: none; }
-    .line:nth-child(2) .line-in { transition-delay: .12s; }
-    @keyframes lineFail { to { transform: none; } }
-    .grad { display: inline-block; font-style: normal; background: var(--grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: shine 14s linear infinite; }
-    @keyframes shine { to { background-position: -200% 0; } }
-    .sub { margin: 18px 0 0; font-size: clamp(1.3rem, 2.8vw, 1.9rem); font-weight: 500; letter-spacing: -.02em; color: var(--muted); opacity: 0; transition: opacity 1s .6s; }
-    .ready .sub { opacity: 1; }
+    .line { display: block; padding: .04em 0 .14em; }
+    .line-in { display: inline-block; transition: opacity 1.4s var(--ease), transform 1.4s var(--ease), filter 1.4s var(--ease); }
+    .js .line-in { opacity: 0; transform: translateY(.18em); filter: blur(18px); animation: lineFail 0s 15s forwards; }
+    .ready .line-in { opacity: 1; transform: none; filter: none; }
+    .line:nth-child(2) .line-in { transition-delay: .14s; }
+    @keyframes lineFail { to { opacity: 1; transform: none; filter: none; } }
+    .grad { display: inline-block; font-style: normal; background: var(--grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+    .sub { margin: 18px 0 0; font-size: clamp(1.3rem, 2.8vw, 1.9rem); font-weight: 500; letter-spacing: -.02em; color: var(--muted); opacity: 0; filter: var(--blur); transform: translateY(8px); transition: opacity 1.1s var(--ease) .6s, filter 1.1s var(--ease) .6s, transform 1.1s var(--ease) .6s; }
+    .ready .sub { opacity: 1; filter: none; transform: none; }
     .rot { display: inline-block; height: 1.5em; overflow: hidden; vertical-align: bottom; text-align: left; transition: width .7s var(--ease); }
     .rot-in { display: block; transition: transform .9s var(--ease); }
     .rot-in span { display: block; width: max-content; height: 1.5em; line-height: 1.5; color: var(--ink); font-weight: 600; white-space: nowrap; }
-    .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; opacity: 0; transform: translateY(16px); transition: opacity .9s .8s, transform .9s .8s var(--ease); }
-    .ready .buttons { opacity: 1; transform: none; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; opacity: 0; filter: var(--blur); transform: translateY(10px); transition: opacity 1s var(--ease) .8s, filter 1s var(--ease) .8s, transform 1s var(--ease) .8s; }
+    .ready .buttons { opacity: 1; filter: none; transform: none; }
     .btn { display: inline-flex; align-items: center; gap: 8px; padding: 15px 28px; border-radius: 99px; font-weight: 500; font-size: 1.06rem; border: 0; cursor: pointer; font-family: inherit; transition: background .3s, box-shadow .3s; will-change: transform; }
     .btn.dark { background: var(--ink); color: #fff; }
     .btn.dark:hover { background: #000; }
@@ -155,8 +153,8 @@
     .media img { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; }
 
     .hero-visual { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-    .js .hero-visual { opacity: 0; transform: translateY(110px) scale(.95); transition: opacity 1.3s var(--ease) .75s, transform 1.7s var(--ease) .75s; }
-    .ready .hero-visual { opacity: 1; transform: none; }
+    .js .hero-visual { opacity: 0; filter: blur(22px); transform: translateY(50px) scale(.975); transition: opacity 1.4s var(--ease) .75s, filter 1.4s var(--ease) .75s, transform 1.7s var(--ease) .75s; }
+    .ready .hero-visual { opacity: 1; filter: none; transform: none; }
     .hv-card { aspect-ratio: 16 / 9; border-radius: calc(40px - var(--hv, 1) * 16px); transform: scale(calc(.88 + var(--hv, 1) * .12)); will-change: transform; box-shadow: 0 60px 90px -60px rgba(0,0,0,.35); }
     .hv-card img { transform: scale(1.1) translateY(calc((var(--hv, 1) - .5) * -5%)); }
 
@@ -170,12 +168,12 @@
     .lead { margin: 18px auto 0; max-width: 580px; color: var(--muted); font-size: clamp(1.1rem, 2vw, 1.4rem); letter-spacing: -.01em; }
 
     /* ============ Apparitions au scroll ============ */
-    .js .reveal { opacity: 0; transform: translateY(46px); transition: opacity 1.1s var(--ease), transform 1.2s var(--ease); transition-delay: var(--d, 0s); }
-    .js .reveal[data-r="zoom"] { transform: scale(.92); }
-    .js .reveal.in { opacity: 1; transform: none; }
-    .js [data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
-    .js [data-split] .w > span { display: inline-block; transform: translateY(115%); transition: transform 1.1s var(--ease); }
-    .js [data-split].in .w > span { transform: none; }
+    .js .reveal { opacity: 0; filter: var(--blur); transform: translateY(26px); transition: opacity 1.1s var(--ease), filter 1.1s var(--ease), transform 1.3s var(--ease); transition-delay: var(--d, 0s); }
+    .js .reveal[data-r="zoom"] { transform: scale(.95); }
+    .js .reveal.in { opacity: 1; filter: none; transform: none; }
+    .js [data-split] .w { display: inline-block; vertical-align: top; }
+    .js [data-split] .w > span { display: inline-block; opacity: 0; filter: blur(12px); transform: translateY(.22em); transition: opacity 1s var(--ease), filter 1s var(--ease), transform 1.1s var(--ease); }
+    .js [data-split].in .w > span { opacity: 1; filter: none; transform: none; }
 
     /* ============ Grande scène plein écran ============ */
     .scene { position: relative; height: 280vh; margin-top: 110px; }
@@ -194,7 +192,7 @@
     /* ============ Projets ============ */
     .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .projects > :first-child { grid-column: 1 / -1; }
-    .card { position: relative; display: block; border-radius: 32px; padding: 14px 14px 30px; background: var(--soft); transition: box-shadow .6s var(--ease); will-change: transform; }
+    .card { position: relative; display: block; border-radius: 32px; padding: 14px 14px 30px; background: var(--soft); transition: box-shadow .6s var(--ease); }
     .card:hover { box-shadow: 0 40px 70px -40px rgba(0,0,0,.3); }
     .card .media { aspect-ratio: 4 / 3; border-radius: 22px; }
     .projects > :first-child .media { aspect-ratio: 16 / 9; }
@@ -381,7 +379,7 @@
       </h1>
       <p class="sub">I'm <span class="rot"><span class="rot-in"><span data-k="rot.1">a 3D artist.</span><span data-k="rot.2">a filmmaker.</span><span data-k="rot.3">a video editor.</span></span></span></p>
       <div class="buttons">
-        <a class="btn dark" href="#projets"><span data-k="hero.cta1">Explore</span> <span class="arr">→</span></a>
+        <a class="btn dark" href="gallery.html"><span data-k="hero.cta1">Gallery</span> <span class="arr">→</span></a>
         <a class="btn light" href="#contact" data-k="hero.cta2">Get in touch</a>
       </div>
     </div>
@@ -576,6 +574,7 @@ I mainly create 3D short films, often with a space theme.</p>
           { icon: 'ph/aperture/regular', title: 'Rendering', text: '', tint: 'sand' }
         ]
       }],
+      album: [],
       autoplay: true,
       show: { terre: true, projets: true, film: true, galerie: true, apropos: true },
       theme: { a: '#5a47b0', c1: '#2a2670', c2: '#5a47b0', c3: '#a67cb8', c4: '#e0a98f' }
@@ -595,7 +594,7 @@ I mainly create 3D short films, often with a space theme.</p>
 
     function mergeContent(L) {
       if (!L || typeof L !== 'object') return;
-      ['projects', 'gallery', 'socials', 'custom'].forEach(k => { if (Array.isArray(L[k])) C[k] = L[k]; });
+      ['projects', 'gallery', 'socials', 'custom', 'album'].forEach(k => { if (Array.isArray(L[k])) C[k] = L[k]; });
       if (typeof L.email === 'string') C.email = L.email;
       if (typeof L.video === 'string') C.video = L.video;
       if (typeof L.autoplay === 'boolean') C.autoplay = L.autoplay;
@@ -621,7 +620,8 @@ I mainly create 3D short films, often with a space theme.</p>
     });
 
     /* ================= INTRO ================= */
-    const intro = $('#intro'), vid = $('#introVideo'), nav = $('.nav');
+    let intro = $('#intro'), vid = $('#introVideo');
+    const nav = $('.nav'), introTpl = intro.outerHTML;
     let over = false;
 
     function finishFast() {
@@ -711,6 +711,22 @@ I mainly create 3D short films, often with a space theme.</p>
     }
     sequence();
 
+    /* un clic sur « ImAeroverse » en haut rejoue l'intro */
+    function replayIntro() {
+      if (!over || $('#intro')) return;
+      over = false;
+      const d = document.createElement('div'); d.innerHTML = introTpl;
+      intro = d.firstElementChild; vid = $('#introVideo', intro);
+      document.documentElement.style.overflow = 'hidden';
+      scrollTo({ top: 0, behavior: 'instant' });
+      document.body.appendChild(intro);
+      requestAnimationFrame(() => requestAnimationFrame(() => {   // l'intro (noire) couvre déjà la page
+        document.body.classList.remove('ready'); nav.classList.remove('brand-in');
+        sequence();
+      }));
+    }
+    $('.brand').addEventListener('click', e => { e.preventDefault(); replayIntro(); });
+
     /* ================= Démarrage de la page ================= */
     let scrubs = [], panels = [], dots = [], mags = [], built = false;
     let hs, track, hsDist = 0, onScroll = () => {}, sizeHs = () => {}, rotApi = null;
@@ -720,7 +736,7 @@ I mainly create 3D short films, often with a space theme.</p>
       el.textContent = '';
       words.forEach((w, i) => {
         const o = document.createElement('span'); o.className = 'w';
-        const s = document.createElement('span'); s.textContent = w; s.style.transitionDelay = (i * 70) + 'ms';
+        const s = document.createElement('span'); s.textContent = w; s.style.transitionDelay = (i * 55) + 'ms';
         o.appendChild(s); el.appendChild(o); el.appendChild(document.createTextNode(' '));
       });
     }
@@ -906,13 +922,13 @@ I mainly create 3D short films, often with a space theme.</p>
         scrollTo({ top: top + p * (hs.offsetHeight - innerHeight), behavior: 'smooth' });
       }));
       refreshMags(); sizeHs(); onScroll();
-      if (!instant && observer) $$('.reveal:not(.in)').forEach(el => observer.observe(el));
+      if (!instant && observer) $$('.reveal:not(.in)').forEach(el => { observer.observe(el); resetObs.observe(el); });
     }
 
     /* ---------- Boutons et cartes qui suivent le curseur ---------- */
     let magRun = false, px = -1e5, py = -1e5;
     function refreshMags() {
-      mags = $$('.btn, .nav-links a.pill, .card').map(el => el._m || (el._m = { el, x: 0, y: 0, s: 1, card: el.classList.contains('card') }));
+      mags = $$('.btn, .nav-links a.pill').map(el => el._m || (el._m = { el, x: 0, y: 0, s: 1 }));
     }
     function magLoop() {
       const rects = mags.map(m => m.el.getBoundingClientRect());      // 1) on lit tout
@@ -920,12 +936,11 @@ I mainly create 3D short films, often with a space theme.</p>
       mags.forEach((m, i) => {                                         // 2) puis on écrit
         const r = rects[i];
         const w = r.width / m.s, h = r.height / m.s, cx = r.left + r.width / 2 - m.x, cy = r.top + r.height / 2 - m.y;
-        const pad = m.card ? 0 : 12;
+        const pad = 12;
         const inside = Math.abs(px - cx) < w / 2 + pad && Math.abs(py - cy) < h / 2 + pad;
         let tx = 0, ty = 0, ts = 1;
         if (inside) {
-          if (m.card) { tx = (px - cx) * .035; ty = (py - cy) * .05 - 6; }
-          else { tx = (px - cx) * .16; ty = (py - cy) * .24; ts = 1.015; }
+          tx = (px - cx) * .16; ty = (py - cy) * .24; ts = 1.015;
         }
         m.x += (tx - m.x) * .2; m.y += (ty - m.y) * .2; m.s += (ts - m.s) * .2;
         if (Math.abs(tx - m.x) > .05 || Math.abs(ty - m.y) > .05 || Math.abs(ts - m.s) > .002) moving = true;
@@ -959,7 +974,7 @@ I mainly create 3D short films, often with a space theme.</p>
     }, true);
     addEventListener('click', e => { if (placing && e.target.closest && e.target.closest('.ico-pos')) { e.preventDefault(); e.stopPropagation(); } }, true);
 
-    let observer = null;
+    let observer = null, resetObs = null;
     function boot() {
       hs = $('.hscroll'); track = $('.hs-track');
       applyTheme();
@@ -972,8 +987,13 @@ I mainly create 3D short films, often with a space theme.</p>
 
       const reveals = $$('.reveal, [data-split]');
       if ('IntersectionObserver' in window && !reduce) {
-        observer = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
-        reveals.forEach(el => observer.observe(el));
+        // apparaît quand il entre à l'écran…
+        observer = new IntersectionObserver(es => es.forEach(e => {
+          if (e.isIntersecting && (e.intersectionRatio >= .15 || e.intersectionRect.height >= innerHeight * .5)) e.target.classList.add('in');
+        }), { threshold: [0, .15], rootMargin: '0px 0px -6% 0px' });
+        // …et se remet à zéro quand il est complètement sorti, pour rejouer l'animation au prochain passage
+        resetObs = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.classList.remove('in'); }), { threshold: 0 });
+        reveals.forEach(el => { observer.observe(el); resetObs.observe(el); });
       } else reveals.forEach(el => el.classList.add('in'));
 
       /* mots qui défilent sous « I'm » */
@@ -1062,6 +1082,7 @@ I mainly create 3D short films, often with a space theme.</p>
       const links = $$('.nav-links a.l');
       const spy = new IntersectionObserver(es => es.forEach(e => {
         if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+        else links.forEach(a => { if (a.getAttribute('href') === '#' + e.target.id) a.classList.remove('active'); });
       }), { rootMargin: '-45% 0px -45% 0px' });
       ['projets', 'film', 'galerie', 'apropos'].map(id => $('#' + id)).filter(Boolean).forEach(s => spy.observe(s));
 
@@ -1293,14 +1314,14 @@ I mainly create 3D short films, often with a space theme.</p>
         });
         f.click();
       };
-      function compress(file, maxW) {
+      function compress(file, maxW, q) {
         return new Promise((res, rej) => {
           const img = new Image(), u = URL.createObjectURL(file);
           img.onload = () => {
             const k = Math.min(1, maxW / img.width), c = document.createElement('canvas');
             c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
             const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
-            c.toBlob(b => { URL.revokeObjectURL(u); b ? res(b) : rej(new Error('compression')); }, 'image/jpeg', .86);
+            c.toBlob(b => { URL.revokeObjectURL(u); if (b) { b.w = c.width; b.h = c.height; res(b); } else rej(new Error('compression')); }, 'image/jpeg', q || .86);
           };
           img.onerror = () => rej(new Error('format non pris en charge'));
           img.src = u;
@@ -1450,6 +1471,39 @@ I mainly create 3D short films, often with a space theme.</p>
         });
         galBox.append(h('button', { class: 'zb dk', type: 'button', onclick: () => { C.gallery.push({ id: rid(), title: 'New image', img: '' }); mark(); relists(); fillGal(); } }, '+ Ajouter une image'));
       };
+      const albBox = h('div');
+      const addMany = () => {
+        const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.multiple = true;
+        f.addEventListener('change', async () => {
+          const files = [...f.files]; if (!files.length) return;
+          let ok = 0, bad = 0;
+          for (let i = 0; i < files.length; i++) {
+            status('Préparation ' + (i + 1) + ' / ' + files.length + '…');
+            try {
+              const full = await compress(files[i], 2400), small = await compress(files[i], 900, .8);
+              const id = Date.now().toString(36) + rid();
+              const pf = 'images/gallery/' + id + '.jpg', pt = 'images/gallery/t-' + id + '.jpg';
+              pend[pf] = { blob: full, url: URL.createObjectURL(full) }; pend[pt] = { blob: small, url: URL.createObjectURL(small) };
+              C.album.push({ id, img: pf, th: pt, w: full.w, h: full.h, title: '' }); ok++;
+            } catch (e) { bad++; }
+          }
+          mark(); fillAlb();
+          status(ok + ' image' + (ok > 1 ? 's' : '') + ' ajoutée' + (ok > 1 ? 's' : '') + (bad ? ' · ' + bad + ' illisible' + (bad > 1 ? 's' : '') + ' (essaie JPG ou PNG)' : '') + '. Clique sur « Publier » pour les envoyer.', bad ? 'err' : 'ok');
+        });
+        f.click();
+      };
+      const fillAlb = () => {
+        albBox.textContent = '';
+        albBox.append(
+          h('p', { class: 'zhint' }, 'Ces images s’affichent sur la page « Gallery », en plus de celles de la présentation (qui y sont déjà). Ajoutes-en autant que tu veux, en une fois.'),
+          h('div', { class: 'zrow', style: 'margin-bottom:10px' }, h('button', { class: 'zb dk', type: 'button', onclick: addMany }, '+ Ajouter des images…'), h('span', { class: 'zhint', style: 'margin:0' }, C.album.length + ' image' + (C.album.length > 1 ? 's' : ''))));
+        C.album.forEach((a, i) => {
+          const th = h('img', { class: 'zth', alt: '' }); th.src = urlFor(a.th || a.img || ''); th.onerror = () => { th.style.visibility = 'hidden'; }; th.onload = () => { th.style.visibility = ''; };
+          albBox.append(h('div', { class: 'zcard' },
+            h('div', { class: 'zrow', style: 'margin-bottom:8px' }, th, h('span', { style: 'flex:1' }), move(C.album, i, 0, fillAlb), del2(() => { C.album.splice(i, 1); mark(); fillAlb(); })),
+            field('Titre (optionnel)', a.title, v => { a.title = v; mark(); })));
+        });
+      };
       const fillSoc = () => {
         socBox.textContent = '';
         C.socials.forEach((s, i) => {
@@ -1517,7 +1571,7 @@ I mainly create 3D short films, often with a space theme.</p>
         };
         cusBox.append(h('div', { class: 'zrow' }, h('button', { class: 'zb dk', type: 'button', onclick: add('text') }, '+ Texte'), h('button', { class: 'zb dk', type: 'button', onclick: add('features') }, '+ Tuiles à icônes'), h('button', { class: 'zb dk', type: 'button', onclick: add('image') }, '+ Image')));
       };
-      fillProj(); fillGal(); fillSoc(); fillCus(); fillOrd();
+      fillProj(); fillGal(); fillAlb(); fillSoc(); fillCus(); fillOrd();
       const contactBox = () => det('Contact, liens et film',
         field('Adresse e-mail', C.email, v => { C.email = v; mark(); renderSocials(); }),
         field('Lien du film (YouTube ou Vimeo)', C.video, v => { C.video = v; mark(); setFilm(); }),
@@ -1540,7 +1594,7 @@ I mainly create 3D short films, often with a space theme.</p>
         (() => { const f = field('Jeton d’accès (token)', S.token, v => { S.token = v.trim(); saveS(); }); $('input', f).type = 'password'; return f; })());
 
       colorEl = colorBox();
-      body.append(secBox(), textBox(), imgBox(), det('Projets', projBox), det('Galerie', galBox), det('Sections ajoutées', h('p', { class: 'zhint' }, 'Crée tes propres sections : du texte, des tuiles colorées avec icônes, ou une grande image. Pour placer une icône à la main, utilise « ✥ Placer » en haut du panneau.'), cusBox), contactBox(), colorEl, pubBox());
+      body.append(secBox(), textBox(), imgBox(), det('Projets', projBox), det('Galerie', galBox), det('Galerie complète (page Gallery)', albBox), det('Sections ajoutées', h('p', { class: 'zhint' }, 'Crée tes propres sections : du texte, des tuiles colorées avec icônes, ou une grande image. Pour placer une icône à la main, utilise « ✥ Placer » en haut du panneau.'), cusBox), contactBox(), colorEl, pubBox());
 
       const b64json = s => btoa(unescape(encodeURIComponent(s)));
       const blobB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(new Error('lecture')); r.readAsDataURL(b); });
@@ -1557,6 +1611,7 @@ I mainly create 3D short films, often with a space theme.</p>
       const used = () => {
         const u = new Set(Object.values(C.img));
         C.projects.forEach(p => p.img && u.add(p.img)); C.gallery.forEach(g => g.img && u.add(g.img)); C.custom.forEach(c => c.img && u.add(c.img));
+        C.album.forEach(a => { if (a.img) u.add(a.img); if (a.th) u.add(a.th); });
         return u;
       };
       const usedIcons = () => {
@@ -1566,7 +1621,7 @@ I mainly create 3D short films, often with a space theme.</p>
       };
       const exportJSON = () => {
         const t = {}; Object.keys(C.t).forEach(k => { if (C.t[k] !== defT[k]) t[k] = C.t[k]; });
-        return JSON.stringify({ v: 1, t, img: C.img, projects: C.projects, gallery: C.gallery, socials: C.socials, custom: C.custom, order: C.order, icons: usedIcons(), email: C.email, video: C.video, autoplay: C.autoplay, show: C.show, theme: C.theme }, null, 1);
+        return JSON.stringify({ v: 1, t, img: C.img, projects: C.projects, gallery: C.gallery, album: C.album, socials: C.socials, custom: C.custom, order: C.order, icons: usedIcons(), email: C.email, video: C.video, autoplay: C.autoplay, show: C.show, theme: C.theme }, null, 1);
       };
       const pubBtn = h('button', { class: 'zb dk', type: 'button', style: 'width:100%;padding:12px', onclick: publish }, 'Publier sur le site');
       async function publish() {

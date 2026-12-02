@@ -153,6 +153,8 @@
   (() => {
     const $ = (s, c = document) => c.querySelector(s);
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* si on arrive depuis le portfolio, il saute son intro au retour */
+    try { if (document.referrer && new URL(document.referrer).origin === location.origin) sessionStorage.setItem('gal', '1'); } catch (e) {}
     const SIGN = '© ImAeroverse';                 // texte du copyright sur l'image agrandie
 
     /* chemins autorisés : uniquement des fichiers du dossier images/ (et le logo) */

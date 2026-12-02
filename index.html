@@ -7,7 +7,7 @@
   <meta name="description" content="ImAeroverse test portfolio: 3D artist. Projects, film, gallery and contact.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="logo.jpg">
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('gal')){sessionStorage.removeItem('gal');document.documentElement.classList.add('noIntro')}}catch(e){}</script>
 
   <!--
     ================================================================
@@ -27,6 +27,7 @@
   -->
 
   <style>
+    .noIntro .intro { display: none !important; }
     :root {
       --bg: #ffffff;
       --soft: #f5f5f7;
@@ -101,11 +102,11 @@
     /* arrivée du menu une fois l'intro terminée */
     .js .nav-links > * { opacity: 0; }
     .ready .nav-links > * { opacity: 1; animation: navIn .8s var(--ease) backwards; }
-    .ready .nav-links > :nth-child(1) { animation-delay: .55s; }
-    .ready .nav-links > :nth-child(2) { animation-delay: .62s; }
-    .ready .nav-links > :nth-child(3) { animation-delay: .69s; }
-    .ready .nav-links > :nth-child(4) { animation-delay: .76s; }
-    .ready .nav-links > :nth-child(5) { animation-delay: .83s; }
+    .ready .nav-links > :nth-child(1) { animation-delay: .3s; }
+    .ready .nav-links > :nth-child(2) { animation-delay: .37s; }
+    .ready .nav-links > :nth-child(3) { animation-delay: .44s; }
+    .ready .nav-links > :nth-child(4) { animation-delay: .51s; }
+    .ready .nav-links > :nth-child(5) { animation-delay: .58s; }
     @keyframes navIn { from { opacity: 0; filter: blur(8px); transform: translateY(-6px); } }
 
     /* ============ Hero ============ */
@@ -125,12 +126,12 @@
     .line:nth-child(2) .line-in { transition-delay: .14s; }
     @keyframes lineFail { to { opacity: 1; transform: none; filter: none; } }
     .grad { display: inline-block; font-style: normal; background: var(--grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-    .sub { margin: 18px 0 0; font-size: clamp(1.3rem, 2.8vw, 1.9rem); font-weight: 500; letter-spacing: -.02em; color: var(--muted); opacity: 0; filter: var(--blur); transform: translateY(8px); transition: opacity 1.1s var(--ease) .6s, filter 1.1s var(--ease) .6s, transform 1.1s var(--ease) .6s; }
+    .sub { margin: 18px 0 0; font-size: clamp(1.3rem, 2.8vw, 1.9rem); font-weight: 500; letter-spacing: -.02em; color: var(--muted); opacity: 0; filter: var(--blur); transform: translateY(8px); transition: opacity 1.1s var(--ease) .28s, filter 1.1s var(--ease) .28s, transform 1.1s var(--ease) .28s; }
     .ready .sub { opacity: 1; filter: none; transform: none; }
     .rot { display: inline-block; height: 1.5em; overflow: hidden; vertical-align: bottom; text-align: left; transition: width .7s var(--ease); }
     .rot-in { display: block; transition: transform .9s var(--ease); }
     .rot-in span { display: block; width: max-content; height: 1.5em; line-height: 1.5; color: var(--ink); font-weight: 600; white-space: nowrap; }
-    .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; opacity: 0; filter: var(--blur); transform: translateY(10px); transition: opacity 1s var(--ease) .8s, filter 1s var(--ease) .8s, transform 1s var(--ease) .8s; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; opacity: 0; filter: var(--blur); transform: translateY(10px); transition: opacity 1s var(--ease) .4s, filter 1s var(--ease) .4s, transform 1s var(--ease) .4s; }
     .ready .buttons { opacity: 1; filter: none; transform: none; }
     .btn { display: inline-flex; align-items: center; gap: 8px; padding: 15px 28px; border-radius: 99px; font-weight: 500; font-size: 1.06rem; border: 0; cursor: pointer; font-family: inherit; transition: background .3s, box-shadow .3s; will-change: transform; }
     .btn.dark { background: var(--ink); color: #fff; }
@@ -153,7 +154,7 @@
     .media img { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; object-fit: cover; }
 
     .hero-visual { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-    .js .hero-visual { opacity: 0; filter: blur(22px); transform: translateY(50px) scale(.975); transition: opacity 1.4s var(--ease) .75s, filter 1.4s var(--ease) .75s, transform 1.7s var(--ease) .75s; }
+    .js .hero-visual { opacity: 0; filter: blur(22px); transform: translateY(50px) scale(.975); transition: opacity 1.4s var(--ease) .45s, filter 1.4s var(--ease) .45s, transform 1.7s var(--ease) .45s; }
     .ready .hero-visual { opacity: 1; filter: none; transform: none; }
     .hv-card { aspect-ratio: 16 / 9; border-radius: calc(40px - var(--hv, 1) * 16px); transform: scale(calc(.88 + var(--hv, 1) * .12)); will-change: transform; box-shadow: 0 60px 90px -60px rgba(0,0,0,.35); }
     .hv-card img { transform: scale(1.1) translateY(calc((var(--hv, 1) - .5) * -5%)); }
@@ -622,7 +623,13 @@ I mainly create 3D short films, often with a space theme.</p>
     /* ================= INTRO ================= */
     let intro = $('#intro'), vid = $('#introVideo');
     const nav = $('.nav'), introTpl = intro.outerHTML;
-    let over = false;
+    let over = false, afterBoot = null;
+
+    /* retour depuis la galerie : pas d'intro, la page arrive directement avec ses animations */
+    function skipIntro() {
+      over = true; intro.remove(); document.documentElement.classList.remove('noIntro');
+      afterBoot = () => setTimeout(() => { document.body.classList.add('ready'); nav.classList.add('brand-in'); }, 120);
+    }
 
     function finishFast() {
       if (over) return; over = true;
@@ -695,6 +702,7 @@ I mainly create 3D short films, often with a space theme.</p>
     }
 
     async function sequence() {
+      if (document.documentElement.classList.contains('noIntro')) { skipIntro(); return; }
       document.documentElement.style.overflow = 'hidden';
       $('.skip').addEventListener('click', () => { vid.pause(); finishFast(); });
       if (reduce) { finishFast(); return; }
@@ -988,9 +996,26 @@ I mainly create 3D short films, often with a space theme.</p>
       const reveals = $$('.reveal, [data-split]');
       if ('IntersectionObserver' in window && !reduce) {
         // apparaît quand il entre à l'écran…
+        // (tant que l'intro n'est pas finie, on met de côté ce qui est déjà à l'écran pour l'animer juste après)
+        const waiting = new Set();
         observer = new IntersectionObserver(es => es.forEach(e => {
-          if (e.isIntersecting && (e.intersectionRatio >= .15 || e.intersectionRect.height >= innerHeight * .5)) e.target.classList.add('in');
+          const t = e.target;
+          if (e.isIntersecting && (e.intersectionRatio >= .15 || e.intersectionRect.height >= innerHeight * .5)) {
+            if (document.body.classList.contains('ready')) t.classList.add('in'); else waiting.add(t);
+          } else waiting.delete(t);
         }), { threshold: [0, .15], rootMargin: '0px 0px -6% 0px' });
+        let wasReady = document.body.classList.contains('ready');
+        new MutationObserver(() => {
+          const r = document.body.classList.contains('ready');
+          if (r && !wasReady) {          // l'intro vient de finir : ce qui est à l'écran arrive, l'un après l'autre
+            [...waiting].sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)
+              .forEach((el, i) => setTimeout(() => { if (waiting.has(el)) el.classList.add('in'); }, 650 + i * 110));
+            waiting.clear();
+          } else if (!r && wasReady) {   // intro rejouée : tout repart de zéro
+            reveals.forEach(el => { el.classList.remove('in'); observer.unobserve(el); observer.observe(el); });
+          }
+          wasReady = r;
+        }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
         // …et se remet à zéro quand il est complètement sorti, pour rejouer l'animation au prochain passage
         resetObs = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.classList.remove('in'); }), { threshold: 0 });
         reveals.forEach(el => { observer.observe(el); resetObs.observe(el); });
@@ -1161,7 +1186,7 @@ I mainly create 3D short films, often with a space theme.</p>
     }
     const canon = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce((a, x) => { a[x] = v[x]; return a; }, {}) : v);
     let baseline = canon({});
-    loadContent().then(L => { baseline = canon(L || {}); mergeContent(L); boot(); });
+    loadContent().then(L => { baseline = canon(L || {}); mergeContent(L); boot(); if (afterBoot) { const f = afterBoot; afterBoot = null; f(); } });
 
     const KH = 5561445286227192;
     const hz = (str, seed = 0) => {
